@@ -159,6 +159,12 @@ git config --global alias.difftoolc 'difftool --cached'
 git config --global alias.diffs 'diff --stat'
 git config --global alias.diffn 'diff --no-index'
 git config --global alias.diffm 'diff --diff-filter=M'
+git config --global alias.diff-orighead 'diff ORIG_HEAD'
+git config --global alias.diff-conflict 'diff AUTO_MERGE'
+git config --global alias.restore-mergetgt  'restore --ours'    # -2
+git config --global alias.restore-mergefrom 'restore --theirs'  # -3
+git config --global alias.restore-rebaseto  'restore --ours'    # -2
+git config --global alias.restore-rebasetgt 'restore --theirs'  # -3
 git config --global alias.shows 'show --stat'
 git config --global alias.showm 'show --diff-filter=M'
 git config --global alias.sb    'show-branch'
