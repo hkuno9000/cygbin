@@ -230,7 +230,7 @@ histclean()
   else
     # remove status check commands from history.
     local new=$(mktemp)
-    command egrep -vw \
+    command grep -E -vw \
       -e '^(ls|ll|lt|la|l|h|[ef]?grep|ps|jobs|diff|less|man|help|histclean)' \
       -e '^(#|if|for)' \
       -e '^(logs|logss|st|sts)' \
