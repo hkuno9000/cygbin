@@ -75,6 +75,7 @@ cat >>$dst <<- 'EOF'
 	#for i in {0..255}; do printf "\x1b[48;5;%sm%3d\e[0m " "$i" "$i"; if (( i == 15 || i > 15 && (i-15) % 6 == 0 )); then echo ""; fi; done
 	#ps1color=125 # berry
 	#ps1color=94 # brown
+	#ps1color=93 # purple
 	#ps1color=4 # blue
 	#PS1=${PS1/34m\\]/48;5;${ps1color}m\\]🍓} ## add RPiOS emoji head PS1
 	#PS1=${PS1/34m\\]/48;5;${ps1color}m\\]🏠} ## add Home emoji head PS1
