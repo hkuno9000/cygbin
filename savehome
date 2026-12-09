@@ -10,6 +10,7 @@ cd ~
   alias    > log/alias.log
   printenv > log/printenv.log
   groups   > log/groups.log
-zip -u backup/savehome.zip .* bin/*.sh log/* {.,backup,install}/*.{sh,txt,log} \
+backcp backup/savehome.zip
+zip -u backup/savehome.zip .* bin/*.sh log/* save/* {.,backup,install}/*.{sh,txt,log} \
 	.ssh/config \
 	-x "*/" "*.bak" "*~" ".#*"
