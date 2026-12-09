@@ -2,9 +2,11 @@
 # archive home config and local sh
 cd ~
 [ -d backup ] || mkdir backup
+  # make *.log as same as myinit makes *.log in ~/orig
   dpkg --get-selections > log/pkg-selections.log
-  LC_ALL=C apt list --installed | grep -v -F automatic > log/apt-list.log
-  LC_ALL=C snap list                                   > log/snap-list.log
+  LC_ALL=C apt-mark showmanual  > log/apt-mark.log
+  LC_ALL=C apt list --installed > log/apt-list.log
+  LC_ALL=C snap list            > log/snap-list.log
   alias    > log/alias.log
   printenv > log/printenv.log
   groups   > log/groups.log

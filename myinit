@@ -50,9 +50,11 @@ if mkdir orig; then
   sudo cp -p .* orig/
   sudo cp -pr /etc orig/
   dpkg --get-selections > orig/pkg-selections.log
+  LC_ALL=C apt-mark showmanual  > orig/apt-mark.log
+  LC_ALL=C apt list --installed > orig/apt-list.log
+  LC_ALL=C snap list            > orig/snap-list.log
   alias    > orig/alias.log
   printenv > orig/printenv.log
-  apt list > orig/apt-list.log
   groups   > orig/groups.log
 fi
 # set default editor for sudoedit

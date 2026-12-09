@@ -35,12 +35,10 @@ apt-history() {
       zcat -f $pkg | grep -E "^[0-9][0-9-]+ [0-9][0-9:]+ $1 "
       ;;
     list)
-      echo '=== apt list --installed'
-      LANG=C    apt list --installed | grep -v -F automatic
-      echo '=== dpkg --get-selections'
-      LANG=C    dpkg --get-selections
+      echo '=== apt-mark showmanual'
+      LC_ALL=C apt-mark showmanual
       echo '=== snap list'
-      LANG=C    snap list
+      LC_ALL=C snap list
       ;;
     *)
       zcat -f $apt | less
