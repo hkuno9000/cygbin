@@ -118,7 +118,7 @@ command -v timedatectl && timedatectl && yesno -c timedatectl set-local-rtc 1
 if command -v apt-get; then
 command -v add-apt-repository && yesno -c sudo add-apt-repository ppa:git-core/ppa
 sudo apt update ; sudo apt full-upgrade
-sudo apt install vim git tig zip curl wget
+sudo apt-get install -y vim git tig zip curl wget
 # install option package
 cp -p install/mypkg install/mypkg.save
 cat > install/mypkg <<-EOF
@@ -127,46 +127,46 @@ $(grep -h -E "^sudo (apt|apt-get) install" install/mypkg.save ~/.bash_history | 
 EOF
 cat >> install/mypkg <<-'EOF'
 ## un-comment if you need.
-#sudo apt install language-pack-ja && sudo update-locale LANG=ja_JP.UTF-8
-#sudo apt install ripgrep
-#sudo apt install dos2unix nkf
-#sudo apt install eza
-#sudo apt install fzf
-#sudo apt install p7zip-full
-#sudo apt install zstd
-#sudo apt install rar
-#sudo apt install xsel # need X11
-#sudo apt install fdclone vifm
-#sudo apt install gh
-#sudo apt install meld
-#sudo apt install gitk
-#sudo apt install git-delta
-#sudo apt install git-svn
-#sudo apt install git-cvs
-#sudo apt install subversion
-#sudo apt install make
-#sudo apt install build-essential
-#sudo apt install libtool automake autoconf pkg-config
-#sudo apt install cpanminus
-#sudo apt install npm && npm -g install electron
-#sudo apt install golang
-#sudo apt install rustc
-#sudo apt install lua5.3
-#sudo apt install ziglang
-#sudo apt install libimage-exiftool-perl
-#sudo apt install libflickr-upload-perl
-#sudo apt install astronomical-almanac
-#sudo apt install terminator
-#sudo apt install plantuml
-#sudo apt install network-manager
-#sudo apt install whois
-#sudo apt install neovim
-#sudo apt install ffmpeg
-#sudo apt install imagemagick
-#sudo apt install graphicsmagick
-#sudo apt install graphicsmagick-imagemagick-compat
-#sudo apt install libsixel-bin
-#sudo apt install w3m
+#sudo apt-get install -y language-pack-ja && sudo update-locale LANG=ja_JP.UTF-8
+#sudo apt-get install -y ripgrep
+#sudo apt-get install -y dos2unix nkf
+#sudo apt-get install -y eza
+#sudo apt-get install -y fzf
+#sudo apt-get install -y p7zip-full
+#sudo apt-get install -y zstd
+#sudo apt-get install -y rar
+#sudo apt-get install -y xsel # need X11
+#sudo apt-get install -y fdclone vifm
+#sudo apt-get install -y gh
+#sudo apt-get install -y meld
+#sudo apt-get install -y gitk
+#sudo apt-get install -y git-delta
+#sudo apt-get install -y git-svn
+#sudo apt-get install -y git-cvs
+#sudo apt-get install -y subversion
+#sudo apt-get install -y make
+#sudo apt-get install -y build-essential
+#sudo apt-get install -y libtool automake autoconf pkg-config
+#sudo apt-get install -y cpanminus
+#sudo apt-get install -y npm && npm -g install electron
+#sudo apt-get install -y golang
+#sudo apt-get install -y rustc
+#sudo apt-get install -y lua5.3
+#sudo apt-get install -y ziglang
+#sudo apt-get install -y libimage-exiftool-perl
+#sudo apt-get install -y libflickr-upload-perl
+#sudo apt-get install -y astronomical-almanac
+#sudo apt-get install -y terminator
+#sudo apt-get install -y plantuml
+#sudo apt-get install -y network-manager
+#sudo apt-get install -y whois
+#sudo apt-get install -y neovim
+#sudo apt-get install -y ffmpeg
+#sudo apt-get install -y imagemagick
+#sudo apt-get install -y graphicsmagick
+#sudo apt-get install -y graphicsmagick-imagemagick-compat
+#sudo apt-get install -y libsixel-bin
+#sudo apt-get install -y w3m
 #sudo apt-get autoremove
 ## === tailscle
 #curl -fsSL https://tailscale.com/install.sh | sh
@@ -180,21 +180,21 @@ cat >> install/mypkg <<-'EOF'
 ## W: http://archive.ubuntulinux.jp/ubuntu/dists/noble/InRelease: Signature by key 59676CBCF5DFD8C1CEFE375B68B5F60DCDC1D865 uses weak algorithm (rsa1024)
 #sudo wget https://www.ubuntulinux.jp/sources.list.d/noble.sources -O /etc/apt/sources.list.d/ubuntu-ja.sources
 #sudo apt -U upgrade
-#sudo apt install ubuntu-defaults-ja
+#sudo apt-get install -y ubuntu-defaults-ja
 ## === code
 #@see https://code.visualstudio.com/Download
 #wget 'https://code.visualstudio.com/sha/download?build=stable&os=linux-deb-x64' -O vscode_stable_linux_amd64.deb
-#sudo apt install ./vscode_stable_linux_amd64.deb
+#sudo apt-get install -y ./vscode_stable_linux_amd64.deb
 ## === google-chrome-stable
 #@see https://www.google.com/chrome/?platform=linux
 #wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-#sudo apt install ./google-chrome-stable_current_amd64.deb
+#sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
 ## === anydesk
 ## http://deb.anydesk.com/howto.html
 #GPGKEY=/usr/share/keyrings/anydesk-keyring.gpg
 #curl -fsSL https://keys.anydesk.com/repos/DEB-GPG-KEY | sudo gpg --dearmor -o $GPGKEY
 #echo "deb [arch=amd64 signed-by=$GPGKEY] http://deb.anydesk.com/ all main" | sudo tee /etc/apt/sources.list.d/anydesk-stable.list
-#sudo apt update ; sudo apt install anydesk
+#sudo apt update ; sudo apt-get install -y anydesk
 EOF
 vim install/mypkg ; source install/mypkg
 fi
