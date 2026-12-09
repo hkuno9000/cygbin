@@ -34,6 +34,7 @@ esac
 grep -vE '^(#|$)' > /tmp/exclude <<- 'EOF'
 	# === ホーム直下（./）のみ除外するローカル退避・ツール系キャッシュ ===
 	./orig
+	./go
 	./.vscode-server
 	./.copilot
 	./.cpanm
@@ -49,6 +50,7 @@ grep -vE '^(#|$)' > /tmp/exclude <<- 'EOF'
 
 	# === 全階層から除外するビルドディレクトリ・パッケージ ===
 	*/node_modules/*
+	*/vendor/*
 	*/venv/*
 	*/.venv/*
 	*/__pycache__/*
@@ -67,7 +69,7 @@ grep -vE '^(#|$)' > /tmp/exclude <<- 'EOF'
 	_build
 	obj
 
-	# === 全階層から除外するビルド中間ファイル ===
+	# === 全階層から除外するビルド中間ファイル（C/C++, Go, Python, Perl, TS, Java等） ===
 	*.o
 	*.obj
 	*.out
@@ -78,6 +80,9 @@ grep -vE '^(#|$)' > /tmp/exclude <<- 'EOF'
 	*.d
 	*.gch
 	*.pch
+	*.test
+	*.prof
+	*.pprof
 	*.pyc
 	*.pyo
 	*.pyd
