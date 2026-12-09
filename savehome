@@ -14,3 +14,106 @@ backcp backup/savehome.zip
 zip -u backup/savehome.zip .* bin/*.sh log/* save/* {.,backup,install}/*.{sh,txt,log} \
 	.ssh/config \
 	-x "*/" "*.bak" "*~" ".#*"
+
+# parse option
+case "$1" in
+--full)
+	fulltgz=$(realpath -m "${2:-backup/savehome-full.tgz}")
+	;;
+--help|-h|-\?)
+	echo "Usage: $0 [--full [full.tgz]]"
+	exit;;
+*)
+	exit;;
+esac
+
+# $HOME以下をフルバックアップする.
+# アプリ再インストールで復旧可能なフォルダや、アプリのキャッシュ、中間ファイル類は除外する.
+# 再cloneで復旧できるバージョン管理フォルダは除外し、ワーキングファイルのみバックアップする.
+# 【注意】リモートにpushしていないブランチは失われる.
+grep -vE '^(#|$)' > /tmp/exclude <<- 'EOF'
+	# === ホーム直下（./）のみ除外するローカル退避・ツール系キャッシュ ===
+	./orig
+	./.vscode-server
+	./.copilot
+	./.cpanm
+	./.dotnet
+	./.cache
+	./.wget-hsts
+
+	# === 全階層から除外するバージョン管理・IDEワークスペース設定 ===
+	.git
+	.svn
+	.vscode
+	.vs
+
+	# === 全階層から除外するビルドディレクトリ・パッケージ ===
+	*/node_modules/*
+	*/venv/*
+	*/.venv/*
+	*/__pycache__/*
+	*/target/*
+	*/build/*
+	*/dist/*
+	.next
+	.nuxt
+	.vite
+	.parcel-cache
+	.turbo
+	.pytest_cache
+	.mypy_cache
+	.ruff_cache
+	blib
+	_build
+	obj
+
+	# === 全階層から除外するビルド中間ファイル ===
+	*.o
+	*.obj
+	*.out
+	*.a
+	*.so
+	*.lo
+	*.la
+	*.d
+	*.gch
+	*.pch
+	*.pyc
+	*.pyo
+	*.pyd
+	*.egg-info
+	*.tsbuildinfo
+	*.class
+	MYMETA.*
+	Makefile.old
+
+	# === 全階層から除外する一時ファイル・バックアップ・パッチ残骸・コアダンプ ===
+	tmp
+	*.tmp
+	*.TMP
+	*.temp
+##	*.log
+	*.swp
+	*.swo
+	*.swn
+	*.bak
+	*.rej
+	*~
+	*.~[0-9]*~
+	core
+	core.[0-9]*
+	.DS_Store
+	Thumbs.db
+EOF
+
+# フルバックアップファイル自身が $HOME 配下なら除外リストに追記する.
+if [[ "$fulltgz" == "$HOME"/* ]]; then
+	echo ".${fulltgz#"$HOME"}" >> /tmp/exclude
+fi
+
+# フルバックアップを実行する.
+tar -czvf "$fulltgz" --exclude-from=/tmp/exclude .
+
+echo "=== Done: full backup"; ls -lFh "$fulltgz"
+
+# end
