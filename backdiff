@@ -63,7 +63,7 @@ esac
 base=${file##*/} # BASE.EXT
 noext=${file%.*} # DIR/BASE
 dir=${file%/*}   # DIR
-DIFF=$DIFF $@    # add diff-options
+DIFF="$DIFF $@"  # add diff-options
 
 # search backup files
 pushback $file{~,.~*~}		# fname~ fname.~*~
