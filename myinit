@@ -140,6 +140,7 @@ cat >> install/mypkg <<-'EOF'
 #sudo apt-get install -y gh
 #sudo apt-get install -y meld
 #sudo apt-get install -y gitk
+#sudo apt-get install -y lazygit
 #sudo apt-get install -y git-delta
 #sudo apt-get install -y git-svn
 #sudo apt-get install -y git-cvs
